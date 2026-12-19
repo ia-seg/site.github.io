@@ -95,6 +95,7 @@
         </div>
     </nav>
 
+
     <!-- Hero Section -->
     <header class="flex-grow flex items-center justify-center py-20 px-4 relative overflow-hidden">
         <!-- Elemento decorativo de fundo -->
@@ -104,17 +105,17 @@
             <!-- Texto Hero -->
             <div class="space-y-6 text-center md:text-left animate-fade-in-up">
                 <div class="inline-block px-3 py-1 rounded-full border border-gray-700 bg-gray-900/50 text-xs font-mono text-ia-green mb-2">
-                    Open Source Development
+                    SEGUIMOS PARA VOCÊ
                 </div>
                 <h1 class="text-4xl md:text-6xl font-bold leading-tight">
-                    Segurança e Inovação em <span class="text-transparent bg-clip-text bg-gradient-to-r from-ia-green to-emerald-600">Código Aberto</span>
+                    As tendências em <span class="text-transparent bg-clip-text bg-gradient-to-r from-ia-green to-emerald-600"> cibersegurança e privacidade</span>
                 </h1>
                 <p class="text-xl text-gray-400 font-light">
-                    "Compartilhamos conhecimento e soluções com Código Aberto."
+                    "segurança é uma jornada, não um destino."
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
-                    <a href="#projects" class="px-8 py-3 bg-ia-green text-black font-bold rounded-lg hover:bg-white transition-colors shadow-[0_0_20px_rgba(57,255,20,0.3)]">
-                        Ver Aplicativos
+                    <a href="#news" class="px-8 py-3 bg-ia-green text-black font-bold rounded-lg hover:bg-white transition-colors shadow-[0_0_20px_rgba(57,255,20,0.3)]">
+                        Últimas Notícias
                     </a>
                     <a href="https://github.com/ia-seg" target="_blank" class="px-8 py-3 border border-gray-600 rounded-lg hover:border-ia-green hover:text-ia-green transition-colors">
                         Perfil GitHub
@@ -135,6 +136,95 @@
             </div>
         </div>
     </header>
+
+<!-- Notícias Section -->
+<section id="news" class="py-20 px-4 bg-[#0a0a0a] border-t border-gray-900">
+    <!-- afasta o conteúdo do topo para não ficar escondido atrás da barra de navegação fixa -->
+    <div><br></div> 
+    <!-- FIM do afastamento -->
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-6xl font-bold mb-4">Notícias Importantes</h2>
+            <div class="w-20 h-1 bg-ia-green mx-auto rounded-full"></div>
+            <p class="mt-4 text-gray-400">As 10 principais notícias sobre cibersegurança e privacidade.</p>
+            <p id="news-meta" class="mt-2 text-xs font-mono text-gray-500" aria-live="polite"></p>
+        </div>
+
+        <!-- Os cartões são inseridos aqui pelo script. O conteúdo inicial é o esqueleto de carregamento. -->
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-ia-card border border-gray-800 rounded-xl p-6 h-40 animate-pulse"></div>
+            <div class="bg-ia-card border border-gray-800 rounded-xl p-6 h-40 animate-pulse"></div>
+            <div class="bg-ia-card border border-gray-800 rounded-xl p-6 h-40 animate-pulse hidden md:block"></div>
+            <div class="bg-ia-card border border-gray-800 rounded-xl p-6 h-40 animate-pulse hidden md:block"></div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var API_URL = 'https://alertas-eight.vercel.app/api/news'; // <- ajuste aqui
+        var grid = document.getElementById('news-grid');
+        var meta = document.getElementById('news-meta');
+
+        function el(tag, cls, text) {
+            var n = document.createElement(tag);
+            if (cls) n.className = cls;
+            if (text) n.textContent = text;   // textContent: nada vindo dos feeds vira HTML
+            return n;
+        }
+
+        function fmt(iso) {
+            return new Date(iso).toLocaleString('pt-BR', {
+                day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+            });
+        }
+
+        function card(n) {
+            var a = el('a', 'block group');
+            a.href = n.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+
+            var box = el('article', 'bg-ia-card border border-gray-800 rounded-xl p-6 h-full flex flex-col card-hovering group-hover:border-ia-green/50');
+
+            var top = el('div', 'flex items-center justify-between gap-3 mb-3 text-xs font-mono');
+            top.appendChild(el('span', 'text-ia-green truncate', n.source));
+            top.appendChild(el('span', 'text-gray-500 whitespace-nowrap', (n.lang === 'en' ? 'EN · ' : '') + fmt(n.publishedAt)));
+
+            box.appendChild(top);
+            box.appendChild(el('h3', 'text-lg font-bold mb-2 text-white group-hover:text-ia-green transition-colors', n.title));
+            if (n.summary) box.appendChild(el('p', 'text-gray-400 text-sm flex-grow', n.summary));
+
+            var more = el('div', 'mt-4 text-xs font-mono text-gray-500 group-hover:text-ia-green transition-colors');
+            var icon = el('i', 'fas fa-arrow-up-right-from-square mr-2');
+            more.appendChild(icon);
+            more.appendChild(document.createTextNode('Ler matéria completa'));
+            box.appendChild(more);
+
+            a.appendChild(box);
+            return a;
+        }
+
+        function showError() {
+            grid.textContent = '';
+            var msg = el('div', 'md:col-span-2 text-center text-gray-400 border border-gray-800 rounded-xl p-8 bg-ia-card',
+                'Não foi possível carregar as notícias agora. Tente novamente em alguns minutos.');
+            grid.appendChild(msg);
+        }
+
+        fetch(API_URL)
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (data) {
+                if (!data.items || !data.items.length) throw new Error('vazio');
+                grid.textContent = '';
+                data.items.forEach(function (n) { grid.appendChild(card(n)); });
+                var traduzido = data.items.some(function (n) { return n.translated; });
+                meta.textContent = 'Atualizado em ' + fmt(data.updatedAt) + ' · renovado a cada 6 horas' +
+                    (traduzido ? ' · títulos e resumos traduzidos automaticamente' : '');
+            })
+            .catch(showError);
+    })();
+    </script>
+</section>
 
     <!-- Projetos Section -->
     <section id="projects" class="py-20 px-4 bg-[#141414]">
@@ -230,17 +320,20 @@
                         História & Motivações
                     </h2>
                     <div class="prose prose-invert prose-lg text-gray-400 leading-relaxed">
+
                         <p class="mb-4">
-                            Sejam bem vindos! Somos a <strong class="text-white">ia.seg.br</strong>, fonte de conteúdo livre.
+                            Começamos esta jornada desenvolvendo software de código aberto, que também estão disponíveis aqui no site para download gratuito. E pouco a pouco as mudanças no mundo digital, com o aumento da conectividade e da dependência tecnológica, nos forçaram a buscar mais e mais informações visando manter um nível aceitável de segurança e privacidade.
+                        </p>
+                                                <p class="mb-4">
+                            São muitas as ameaças e riscos à integridade dos dados e à privacidade dos usuários de tecnologia. Quase sempre, esses riscos estão relacionados a práticas inadequadas de uso da tecnologia ou puro desconhecimento.
                         </p>
                         <p class="mb-4">
-                            Começamos esta jornada desenvolvendo software de código aberto, que estão disponíveis aqui no site para download gratuito.
+                            Hoje, nosso foco é seguir, compartilhar notícias e informações sobre segurança e privacidade, com o objetivo de manter você informado sobre as tendências e ameaças do mundo digital. Evitando, assim, prejuízos ou riscos desnecessários para você, sua família ou empresa. Este hub dinâmico facilita o seu acesso ao conhecimento fundamental e atualizado sobre segurança e privacidade.
                         </p>
-                        <p class="mb-4">
-                            Hoje, complementamos o portal ia.seg.br com informação e entretenimento, através de nossos canais nas redes sociais:
-                        </p>
-                        
+
+
                         <!-- Social Links Inline -->
+                         <!--
                         <div class="flex gap-4 mt-6 flex-wrap">
                             <a href="https://www.youtube.com/@iasegbr" target="_blank" class="flex items-center gap-2 text-sm bg-gray-800 px-3 py-1.5 rounded-full hover:bg-red-600 hover:text-white transition-colors">
                                 <i class="fab fa-youtube"></i> Youtube
@@ -252,6 +345,7 @@
                                 <i class="fab fa-twitter"></i> X
                             </a>
                         </div>
+                        -->
                     </div>
                 </div>
 
