@@ -83,9 +83,11 @@
             <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
                 <a href="#projects" class="hover:text-ia-green transition-colors">Projetos</a>
                 <a href="#about" class="hover:text-ia-green transition-colors">Sobre</a>
+                <a href="#newsletter" class="hover:text-ia-green transition-colors">Newsletter</a>
                 <a href="https://github.com/ia-seg" target="_blank" class="text-white bg-white/10 px-4 py-2 rounded-full hover:bg-ia-green hover:text-black transition-all">
                     <i class="fab fa-github mr-2"></i> GitHub
                 </a>
+
             </div>
             
             <!-- Mobile Menu Button (apenas visual para este exemplo) -->
@@ -93,7 +95,7 @@
                 <i class="fas fa-bars text-xl"></i>
             </button>
         </div>
-    </nav>
+    </nav> 
 
 
     <!-- Hero Section -->
@@ -161,7 +163,7 @@
 
     <script>
     (function () {
-        var API_URL = 'https://alertas-eight.vercel.app/api/news'; // <- ajuste aqui
+        var API_URL = 'https://alertas-eight.vercel.app/api/news';
         var grid = document.getElementById('news-grid');
         var meta = document.getElementById('news-meta');
 
@@ -178,30 +180,47 @@
             });
         }
 
-        function card(n) {
-            var a = el('a', 'block group');
-            a.href = n.url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
+        function shareUrl(n) {
+            return 'https://x.com/intent/post'
+                + '?text=' + encodeURIComponent(n.title)
+                + '&url=' + encodeURIComponent(n.url)
+                + '&via=iasegbr'
+                + '&hashtags=' + encodeURIComponent('cibersegurança,privacidade');
+        }
 
-            var box = el('article', 'bg-ia-card border border-gray-800 rounded-xl p-6 h-full flex flex-col card-hovering group-hover:border-ia-green/50');
+        function card(n) {
+            var box = el('article', 'bg-ia-card border border-gray-800 rounded-xl p-6 h-full flex flex-col card-hovering');
 
             var top = el('div', 'flex items-center justify-between gap-3 mb-3 text-xs font-mono');
             top.appendChild(el('span', 'text-ia-green truncate', n.source));
             top.appendChild(el('span', 'text-gray-500 whitespace-nowrap', (n.lang === 'en' ? 'EN · ' : '') + fmt(n.publishedAt)));
-
             box.appendChild(top);
-            box.appendChild(el('h3', 'text-lg font-bold mb-2 text-white group-hover:text-ia-green transition-colors', n.title));
+
+            var h3 = el('h3', 'text-lg font-bold mb-2');
+            var title = el('a', 'text-white hover:text-ia-green transition-colors', n.title);
+            title.href = n.url; title.target = '_blank'; title.rel = 'noopener noreferrer';
+            h3.appendChild(title);
+            box.appendChild(h3);
+
             if (n.summary) box.appendChild(el('p', 'text-gray-400 text-sm flex-grow', n.summary));
 
-            var more = el('div', 'mt-4 text-xs font-mono text-gray-500 group-hover:text-ia-green transition-colors');
-            var icon = el('i', 'fas fa-arrow-up-right-from-square mr-2');
-            more.appendChild(icon);
-            more.appendChild(document.createTextNode('Ler matéria completa'));
-            box.appendChild(more);
+            var actions = el('div', 'mt-4 flex items-center justify-between gap-3 text-xs font-mono');
 
-            a.appendChild(box);
-            return a;
+            var read = el('a', 'text-gray-500 hover:text-ia-green transition-colors');
+            read.href = n.url; read.target = '_blank'; read.rel = 'noopener noreferrer';
+            read.appendChild(el('i', 'fas fa-arrow-up-right-from-square mr-2'));
+            read.appendChild(document.createTextNode('Ler matéria'));
+
+            var share = el('a', 'inline-flex items-center px-3 py-1.5 rounded-full bg-white/10 text-gray-300 hover:bg-ia-green hover:text-black transition-all');
+            share.href = shareUrl(n); share.target = '_blank'; share.rel = 'noopener noreferrer';
+            share.setAttribute('aria-label', 'Compartilhar no X: ' + n.title);
+            share.appendChild(el('i', 'fab fa-x-twitter mr-2'));
+            share.appendChild(document.createTextNode('Compartilhar'));
+
+            actions.appendChild(read);
+            actions.appendChild(share);
+            box.appendChild(actions);
+            return box;
         }
 
         function showError() {
@@ -226,84 +245,42 @@
     </script>
 </section>
 
-    <!-- Projetos Section -->
-    <section id="projects" class="py-20 px-4 bg-[#141414]">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold mb-4">Nossos Repositórios</h2>
-                <div class="w-20 h-1 bg-ia-green mx-auto rounded-full"></div>
-                <p class="mt-4 text-gray-400">Ferramentas desenvolvidas para a comunidade.</p>
-            </div>
+<!-- Newsletter Section -->
+<section id="newsletter" class="py-20 px-4 bg-[#0f0f0f] border-y border-gray-900 relative overflow-hidden">
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-ia-green/10 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Card 1: Bunker -->
-                <a href="https://github.com/ia-seg/Bunker" target="_blank" class="block group">
-                    <div class="bg-ia-card border border-gray-800 rounded-xl p-6 h-full flex flex-col card-hovering group-hover:border-ia-green/50">
-                        <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-4 text-ia-green group-hover:bg-ia-green group-hover:text-black transition-colors">
-                            <i class="fas fa-shield-alt text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">Bunker</h3>
-                        <p class="text-gray-400 text-sm flex-grow">
-                            Bunker é uma aplicação para controle dos recursos em abrigos e reservas operacionais de preparadores. Este software é gratuito para uso por pessoas e organizações, não coletando nenhum dado dos usuários ou requerendo qualquer registro.
-                        </p>
-                        <div class="mt-4 flex items-center text-xs font-mono text-gray-500">
-                            <span class="w-2 h-2 rounded-full bg-blue-500 mr-2"></span> Pascal
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Card 2: Comercial Básico -->
-                <a href="https://github.com/ia-seg/ComercialBasico" target="_blank" class="block group">
-                    <div class="bg-ia-card border border-gray-800 rounded-xl p-6 h-full flex flex-col card-hovering group-hover:border-ia-green/50">
-                        <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-4 text-ia-green group-hover:bg-ia-green group-hover:text-black transition-colors">
-                            <i class="fas fa-store text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">Comercial Básico</h3>
-                        <p class="text-gray-400 text-sm flex-grow">
-                            Esta aplicação é para você que está trabalhando com vendas ou vai iniciar um comércio e precisa de um banco de dados em seu computador. Comercial Básico é um aplicativo leve, capaz de rodar em qualquer computador, sem requesitos adicionais.
-                        </p>
-                        <div class="mt-4 flex items-center text-xs font-mono text-gray-500">
-                            <span class="w-2 h-2 rounded-full bg-yellow-500 mr-2"></span> Pascal
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Card 3: Comercial Básico Mac -->
-                <a href="https://github.com/ia-seg/ComercialBasico_MacOS" target="_blank" class="block group">
-                    <div class="bg-ia-card border border-gray-800 rounded-xl p-6 h-full flex flex-col card-hovering group-hover:border-ia-green/50">
-                        <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-4 text-ia-green group-hover:bg-ia-green group-hover:text-black transition-colors">
-                            <i class="fab fa-apple text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">Comercial Básico <span class="text-xs align-top opacity-70">Mac</span></h3>
-                        <p class="text-gray-400 text-sm flex-grow">
-                            Esta aplicação é para você que está trabalhando com vendas ou vai iniciar um comércio e precisa de um banco de dados em seu Mac. Comercial Básico é um aplicativo leve, capaz de rodar em qualquer Mac, sem requesitos adicionais.
-                        </p>
-                        <div class="mt-4 flex items-center text-xs font-mono text-gray-500">
-                            <span class="w-2 h-2 rounded-full bg-purple-500 mr-2"></span> Pascal
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Card 4: Assinaturas -->
-                <a href="https://github.com/ia-seg/Assinaturas" target="_blank" class="block group">
-                    <div class="bg-ia-card border border-gray-800 rounded-xl p-6 h-full flex flex-col card-hovering group-hover:border-ia-green/50">
-                        <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mb-4 text-ia-green group-hover:bg-ia-green group-hover:text-black transition-colors">
-                            <i class="fas fa-file-signature text-2xl"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-2 text-white">Assinaturas</h3>
-                        <p class="text-gray-400 text-sm flex-grow">
-                            Uma solução para você gerir os dados de acesso às suas assinaturas ou mensalidades em sites, serviços de Streaming, aplicativos, aluguéis ou em qualquer outro tipo de assinatura.
-                        </p>
-                        <div class="mt-4 flex items-center text-xs font-mono text-gray-500">
-                            <span class="w-2 h-2 rounded-full bg-red-500 mr-2"></span> Pascal
-                        </div>
-                    </div>
-                </a>
-
-            </div>
+    <div class="max-w-2xl mx-auto text-center relative z-10">
+        <div class="inline-block px-3 py-1 rounded-full border border-gray-700 bg-gray-900/50 text-xs font-mono text-ia-green mb-4">
+            <i class="fas fa-envelope mr-2"></i>Newsletter
         </div>
-    </section>
+        <h2 class="text-3xl font-bold mb-4">Receba alertas na sua caixa de entrada</h2>
+        <div class="w-20 h-1 bg-ia-green mx-auto rounded-full"></div>
+        <p class="mt-4 text-gray-400">
+            As principais notícias de cibersegurança e privacidade, selecionadas e em português, direto no seu e-mail. Gratuito e sem spam.
+        </p>
+
+        <!-- ▼▼▼ COLE AQUI O CÓDIGO DE EMBED GERADO PELA BEEHIIV ▼▼▼ -->
+        <div id="newsletter-embed" class="mt-8 mx-auto max-w-md">
+
+        </div>
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="3ee96778-e22e-4a96-bf2a-95a2f26c2dca"></script>
+        <!-- ▲▲▲ FIM DO CÓDIGO DA BEEHIIV ▲▲▲ -->
+
+        <!-- Exibido só se o embed não for colado/carregar (pode ser removido depois) -->
+        <noscript>
+            <p class="mt-6 text-sm text-gray-400">
+                Para assinar, acesse
+                <a class="text-ia-green hover:underline" href="https://iasegbr-newsletter.beehiiv.com/subscribe" target="_blank" rel="noopener">nossa página de inscrição</a>.
+            </p>
+        </noscript>
+
+        <p class="mt-6 text-xs text-gray-600">
+            Ao assinar, você concorda em receber e-mails do IA.SEG e pode cancelar a qualquer momento.
+            Veja nossa <a href="/privacidade.html" class="underline hover:text-ia-green">política de privacidade</a>.
+        </p>
+    </div>
+</section>
+
 
        <!-- Sobre Section (NOVA) -->
     <section id="about" class="py-24 px-4 relative overflow-hidden bg-[#0a0a0a]">
@@ -312,23 +289,20 @@
 
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             
+            
             <!-- Coluna Texto -->
             <div class="space-y-8">
                 <div>
+                    
                     <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
                         <i class="fas fa-history text-ia-green"></i>
-                        História & Motivações
+                        Fique por dentro
                     </h2>
                     <div class="prose prose-invert prose-lg text-gray-400 leading-relaxed">
 
+                    
                         <p class="mb-4">
-                            Começamos esta jornada desenvolvendo software de código aberto, que também estão disponíveis aqui no site para download gratuito. E pouco a pouco as mudanças no mundo digital, com o aumento da conectividade e da dependência tecnológica, nos forçaram a buscar mais e mais informações visando manter um nível aceitável de segurança e privacidade.
-                        </p>
-                                                <p class="mb-4">
-                            São muitas as ameaças e riscos à integridade dos dados e à privacidade dos usuários de tecnologia. Quase sempre, esses riscos estão relacionados a práticas inadequadas de uso da tecnologia ou puro desconhecimento.
-                        </p>
-                        <p class="mb-4">
-                            Hoje, nosso foco é seguir, compartilhar notícias e informações sobre segurança e privacidade, com o objetivo de manter você informado sobre as tendências e ameaças do mundo digital. Evitando, assim, prejuízos ou riscos desnecessários para você, sua família ou empresa. Este hub dinâmico facilita o seu acesso ao conhecimento fundamental e atualizado sobre segurança e privacidade.
+                            Este hub dinâmico de notícias facilita o seu acesso ao conhecimento fundamental e atualizado sobre segurança e privacidade.
                         </p>
 
 
@@ -362,10 +336,7 @@
                 <!-- Brilho de fundo -->
                 <div class="absolute -top-24 -right-24 w-48 h-48 bg-ia-green/10 rounded-full blur-3xl"></div>
 
-                <h3 class="text-2xl font-bold mb-4 text-white">Livres & Independentes</h3>
-                <p class="text-gray-400 mb-8">
-                    Seu suporte garante a amplitude do projeto, tornando os aplicativos de código aberto e as informações acessíveis a cada vez mais pessoas. Podemos contar com a sua doação hoje?
-                </p>
+
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 
