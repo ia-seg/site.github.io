@@ -21,9 +21,34 @@
 
 <body class="min-h-screen">
   <main class="max-w-4xl mx-auto px-6 py-12">
+        <!-- Navegação -->
+    <nav class="w-full py-6 px-4 md:px-8 border-b border-gray-800 bg-opacity-90 backdrop-blur-md sticky top-0 z-50 bg-[#0f0f0f]">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <a href="https://ia.seg.br" class="flex items-center gap-3">
+                    <!-- Logo Pequeno -->
+                    <img src="ia_logo_512.png" alt="IA Seg Logo" class="h-10 w-10 rounded-full radar-glow">
+                    <span class="text-xl font-bold tracking-tight text-white">IA<span class="text-ia-green">.SEG</span></span>
+                </a>
+            </div>
+            
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="https://ia.seg.br/#newsletter" class="hover:text-ia-green transition-colors">Newsletter</a>
+                <a href="https://ia.seg.br" class="hover:text-ia-green transition-colors">Voltar</a>
+
+                </a>
+
+            </div>
+            
+            <!-- Mobile Menu Button (apenas visual para este exemplo) -->
+            <button class="md:hidden text-gray-300">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav> 
+
     <header class="mb-10">
-      <a href="/" class="text-sm font-mono tracking-wider ia-green">IA.SEG.BR</a>
-      <p class="mt-3 text-sm text-gray-400">Cibersegurança e privacidade</p>
+
       <h1 class="mt-5 text-3xl sm:text-4xl font-bold">Aviso de Privacidade</h1>
       <p class="mt-3 text-sm text-gray-400">Última atualização: 20 de dezembro de 2026</p>
     </header>
