@@ -1,0 +1,1056 @@
+{
+  "version": 1,
+  "updated": "2026-12-23",
+  "categories": [
+    {
+      "id": "contas",
+      "label": "Contas e senhas",
+      "icon": "fa-key"
+    },
+    {
+      "id": "golpes",
+      "label": "Golpes e fraudes",
+      "icon": "fa-user-secret"
+    },
+    {
+      "id": "dispositivos",
+      "label": "Celular e computador",
+      "icon": "fa-mobile-screen"
+    },
+    {
+      "id": "rede",
+      "label": "Redes e navegação",
+      "icon": "fa-wifi"
+    },
+    {
+      "id": "privacidade",
+      "label": "Privacidade e dados",
+      "icon": "fa-user-shield"
+    },
+    {
+      "id": "incidentes",
+      "label": "Aconteceu comigo",
+      "icon": "fa-triangle-exclamation"
+    }
+  ],
+  "items": [
+    {
+      "id": "senha-forte",
+      "category": "contas",
+      "q": "Como deve ser uma senha forte hoje?",
+      "summary": "Tamanho e unicidade importam mais do que símbolos complicados.",
+      "body": [
+        "Prefira frases longas, com 14 caracteres ou mais, e use uma senha **diferente para cada serviço**. Quando uma senha vaza, ela é testada automaticamente em outros sites.",
+        "As diretrizes atuais do NIST também deixaram de recomendar trocas periódicas obrigatórias: troque a senha quando houver suspeita de vazamento, não por calendário."
+      ],
+      "steps": [
+        "Crie uma frase-senha com várias palavras sem relação entre si.",
+        "Nunca reutilize a senha do e-mail ou do banco em outros serviços.",
+        "Guarde tudo em um gerenciador de senhas."
+      ],
+      "warning": "",
+      "tags": [
+        "senha",
+        "password",
+        "frase-senha"
+      ],
+      "news_keywords": [
+        "password",
+        "senha",
+        "credential",
+        "credenciais"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "NIST SP 800-63B (diretrizes de autenticação)",
+          "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+        },
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        }
+      ]
+    },
+    {
+      "id": "gerenciador-senhas",
+      "category": "contas",
+      "q": "Preciso de um gerenciador de senhas?",
+      "summary": "Na prática, é a forma mais realista de ter senhas únicas e longas em todos os serviços.",
+      "body": [
+        "O gerenciador cria, guarda e preenche as senhas, e muitos avisam quando uma senha aparece em vazamento. Ele também ajuda contra phishing, porque só preenche no endereço correto do site.",
+        "Proteja-o com uma senha mestra longa e ative a autenticação em duas etapas na conta dele. Existem opções gratuitas, inclusive as embutidas em navegadores e sistemas, e opções de código aberto."
+      ],
+      "steps": [
+        "Escolha um gerenciador de reputação consolidada, de preferência com auditorias independentes publicadas.",
+        "Comece pelas contas críticas: e-mail, bancos e redes sociais.",
+        "Guarde o código de recuperação offline, em local seguro."
+      ],
+      "warning": "",
+      "tags": [
+        "senha",
+        "gerenciador",
+        "cofre"
+      ],
+      "news_keywords": [
+        "password manager",
+        "gerenciador de senhas",
+        "credential"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "CISA – Secure Our World",
+          "url": "https://www.cisa.gov/secure-our-world"
+        },
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        }
+      ]
+    },
+    {
+      "id": "dois-fatores",
+      "category": "contas",
+      "q": "Qual é a melhor autenticação em duas etapas?",
+      "summary": "Chave de segurança ou passkey vem primeiro, depois app autenticador e, por último, SMS. Qualquer uma é melhor que nenhuma.",
+      "body": [
+        "Códigos por SMS podem ser interceptados, por exemplo em golpes de troca de chip (SIM swap). Aplicativos autenticadores geram os códigos no próprio aparelho e resistem melhor. Chaves de segurança físicas e passkeys resistem inclusive a páginas falsas.",
+        "Ative primeiro no e-mail principal, porque ele permite recuperar todas as outras contas."
+      ],
+      "steps": [
+        "Ative a verificação em duas etapas no e-mail, nos bancos e nas redes sociais.",
+        "Prefira app autenticador ou chave de segurança ao SMS, quando o serviço permitir.",
+        "Guarde os códigos de recuperação offline."
+      ],
+      "warning": "Nunca informe a ninguém um código recebido por SMS, e-mail ou aplicativo. Nenhuma empresa legítima pede esse código por telefone ou chat.",
+      "tags": [
+        "2fa",
+        "mfa",
+        "autenticação",
+        "sms"
+      ],
+      "news_keywords": [
+        "2fa",
+        "mfa",
+        "sim swap",
+        "two-factor",
+        "multi-factor",
+        "autenticação"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 120,
+      "sources": [
+        {
+          "label": "CISA – Secure Our World",
+          "url": "https://www.cisa.gov/secure-our-world"
+        },
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        }
+      ]
+    },
+    {
+      "id": "passkeys",
+      "category": "contas",
+      "q": "O que são passkeys e vale a pena usar?",
+      "summary": "Substituem a senha por uma chave criptográfica guardada no seu dispositivo, liberada por biometria ou PIN.",
+      "body": [
+        "Com passkeys, o site guarda apenas uma chave pública; a parte secreta fica no seu aparelho ou no gerenciador de senhas. Não há senha para vazar nem para digitar em site falso, o que reduz muito o phishing.",
+        "A disponibilidade varia por serviço. Quando houver a opção, vale ativar e manter também um método de recuperação."
+      ],
+      "steps": [
+        "Procure a opção “passkey” ou “chave de acesso” nas configurações de segurança da conta.",
+        "Confirme como recuperar o acesso se perder o aparelho.",
+        "Mantenha a tela de bloqueio do aparelho bem protegida."
+      ],
+      "warning": "",
+      "tags": [
+        "passkey",
+        "sem senha",
+        "fido"
+      ],
+      "news_keywords": [
+        "passkey",
+        "passwordless"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 120,
+      "sources": [
+        {
+          "label": "FIDO Alliance – Passkeys",
+          "url": "https://fidoalliance.org/passkeys/"
+        }
+      ]
+    },
+    {
+      "id": "senha-vazada",
+      "category": "contas",
+      "q": "Como saber se minha senha ou meu e-mail apareceram em um vazamento?",
+      "summary": "Existem serviços de consulta, e gerenciadores de senhas e navegadores também alertam.",
+      "body": [
+        "Serviços como o Have I Been Pwned permitem verificar se o seu e-mail aparece em vazamentos conhecidos. Gerenciadores de senhas e navegadores também avisam sobre senhas expostas.",
+        "Aparecer em um vazamento não significa que sua conta foi invadida, mas a senha daquele serviço deve ser trocada, e também em qualquer outro lugar onde ela tenha sido reutilizada."
+      ],
+      "steps": [
+        "Consulte o seu e-mail no site oficial do serviço de verificação.",
+        "Troque a senha dos serviços citados e ative a autenticação em duas etapas.",
+        "Fique atento a mensagens suspeitas nas semanas seguintes."
+      ],
+      "warning": "Digite o seu e-mail apenas no site oficial do serviço (confira o endereço). Nunca digite uma senha sua em ferramentas de consulta.",
+      "tags": [
+        "vazamento",
+        "vazou",
+        "vazaram",
+        "haveibeenpwned"
+      ],
+      "news_keywords": [
+        "data breach",
+        "leak",
+        "vazamento",
+        "credential"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "Have I Been Pwned",
+          "url": "https://haveibeenpwned.com/"
+        },
+        {
+          "label": "ANPD – Autoridade Nacional de Proteção de Dados",
+          "url": "https://www.gov.br/anpd/pt-br"
+        }
+      ]
+    },
+    {
+      "id": "phishing",
+      "category": "golpes",
+      "q": "Como identificar uma mensagem falsa (phishing)?",
+      "summary": "Desconfie de urgência, ameaças, prêmios e pedidos de dados, mesmo quando vierem de um contato conhecido.",
+      "body": [
+        "Golpistas imitam bancos, lojas, órgãos públicos e transportadoras por e-mail, SMS, WhatsApp e redes sociais. O objetivo é fazer você clicar em um link falso, instalar algo ou informar dados."
+      ],
+      "steps": [
+        "Não clique em links de mensagens inesperadas: abra o aplicativo oficial ou digite o endereço do site.",
+        "Confira o remetente e o endereço real do link (domínios parecidos, com letras trocadas).",
+        "Desconfie de pressa: “sua conta será bloqueada hoje”.",
+        "Na dúvida, fale com a empresa por um canal que você já conhecia, não pelo contato da mensagem.",
+        "Denuncie e apague a mensagem."
+      ],
+      "warning": "",
+      "tags": [
+        "phishing",
+        "golpe",
+        "e-mail falso",
+        "smishing"
+      ],
+      "news_keywords": [
+        "phishing",
+        "smishing",
+        "scam"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 90,
+      "sources": [
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        },
+        {
+          "label": "SaferNet Brasil",
+          "url": "https://safernet.org.br/"
+        }
+      ]
+    },
+    {
+      "id": "golpe-whatsapp",
+      "category": "golpes",
+      "q": "Como me proteger do golpe do WhatsApp (clonagem e “novo número”)?",
+      "summary": "Nunca compartilhe o código de verificação e ative a confirmação em duas etapas do aplicativo.",
+      "body": [
+        "Golpistas tentam fazer você informar o código de 6 dígitos enviado por SMS para assumir a sua conta, ou se passam por um parente com “número novo” pedindo dinheiro."
+      ],
+      "steps": [
+        "Ative a verificação em duas etapas do WhatsApp (nas configurações da conta) e defina um PIN.",
+        "Nunca compartilhe o código de verificação recebido.",
+        "Se alguém pedir dinheiro, ligue para a pessoa no número antigo antes de pagar.",
+        "Limite quem vê sua foto e informações de perfil, para dificultar a montagem do golpe."
+      ],
+      "warning": "Se sua conta foi clonada, avise seus contatos por outros canais, recupere o número pelo próprio aplicativo e registre boletim de ocorrência.",
+      "tags": [
+        "whatsapp",
+        "clonagem",
+        "clonaram",
+        "golpe"
+      ],
+      "news_keywords": [
+        "whatsapp"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 90,
+      "sources": [
+        {
+          "label": "Central de Ajuda do WhatsApp",
+          "url": "https://faq.whatsapp.com/"
+        },
+        {
+          "label": "SaferNet Brasil",
+          "url": "https://safernet.org.br/"
+        }
+      ]
+    },
+    {
+      "id": "golpe-pix",
+      "category": "golpes",
+      "q": "Caí em um golpe com Pix. O que fazer agora?",
+      "summary": "Aja rápido: avise o banco imediatamente pelos canais oficiais e registre um boletim de ocorrência.",
+      "body": [
+        "Quanto mais cedo o banco for acionado, maiores as chances de bloquear o valor ainda na conta do golpista. As regras e prazos do mecanismo de devolução do Pix podem mudar; confirme os detalhes atuais no Banco Central e com o seu banco."
+      ],
+      "steps": [
+        "Entre em contato com o seu banco (aplicativo ou telefone oficial) imediatamente e informe que foi golpe.",
+        "Peça a contestação da transação e pergunte sobre o mecanismo de devolução do Pix.",
+        "Guarde provas: comprovante, conversas, dados da conta e a chave usada pelo golpista.",
+        "Registre boletim de ocorrência (muitos estados aceitam o registro online).",
+        "Se você clicou em algum link ou informou dados, troque as senhas e revise os acessos."
+      ],
+      "warning": "",
+      "tags": [
+        "pix",
+        "golpe",
+        "banco"
+      ],
+      "news_keywords": [
+        "pix",
+        "banking",
+        "bank fraud",
+        "fraude bancária"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 90,
+      "sources": [
+        {
+          "label": "Banco Central do Brasil",
+          "url": "https://www.bcb.gov.br/"
+        },
+        {
+          "label": "SaferNet Brasil",
+          "url": "https://safernet.org.br/"
+        }
+      ]
+    },
+    {
+      "id": "qr-code",
+      "category": "golpes",
+      "q": "QR Codes são seguros?",
+      "summary": "O QR Code só abre um endereço. O risco está em para onde ele leva.",
+      "body": [
+        "Códigos colados sobre os originais (em estacionamentos, cardápios, cobranças) são usados para levar a sites falsos, golpe conhecido como “quishing”."
+      ],
+      "steps": [
+        "Veja o endereço que o leitor mostra antes de abrir.",
+        "Desconfie de adesivos colados por cima de outro código.",
+        "Não faça login nem pagamentos em páginas abertas por QR Code de origem duvidosa.",
+        "Prefira o aplicativo oficial para pagar."
+      ],
+      "warning": "",
+      "tags": [
+        "qr code",
+        "quishing"
+      ],
+      "news_keywords": [
+        "qr code",
+        "quishing"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 120,
+      "sources": [
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        }
+      ]
+    },
+    {
+      "id": "voz-clonada",
+      "category": "golpes",
+      "q": "Como me proteger de golpes com voz clonada e deepfake?",
+      "summary": "Combine uma palavra-código com a família e confirme pedidos urgentes por outro canal.",
+      "body": [
+        "Ferramentas de IA conseguem imitar voz e rosto com poucos segundos de áudio ou vídeo. Golpistas usam isso para simular parentes em apuros ou chefes pedindo transferências."
+      ],
+      "steps": [
+        "Combine uma palavra-código de família para confirmar emergências.",
+        "Desligue e ligue de volta para o número que você já conhece.",
+        "Desconfie de pedidos urgentes de dinheiro, mesmo com voz ou vídeo convincentes.",
+        "Reduza a exposição pública de vídeos e áudios, se possível.",
+        "Em empresas, exija aprovação por um segundo canal para transferências."
+      ],
+      "warning": "",
+      "tags": [
+        "deepfake",
+        "ia",
+        "voz",
+        "golpe"
+      ],
+      "news_keywords": [
+        "deepfake",
+        "voice clon",
+        "ai scam",
+        "synthetic"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 90,
+      "sources": [
+        {
+          "label": "SaferNet Brasil",
+          "url": "https://safernet.org.br/"
+        },
+        {
+          "label": "CISA – Secure Our World",
+          "url": "https://www.cisa.gov/secure-our-world"
+        }
+      ]
+    },
+    {
+      "id": "compras-seguras",
+      "category": "golpes",
+      "q": "Como comprar online com mais segurança?",
+      "summary": "Prefira lojas conhecidas, cartão virtual e desconfie de preços bons demais.",
+      "body": [
+        "Sites falsos copiam lojas conhecidas e anunciam preços muito abaixo do mercado para capturar pagamentos e dados."
+      ],
+      "steps": [
+        "Digite o endereço da loja ou use o aplicativo oficial; desconfie de anúncios com preço fora da realidade.",
+        "Prefira cartão virtual (uso único ou com limite) ou meios de pagamento com proteção ao comprador.",
+        "Verifique CNPJ, reputação e canais de atendimento da loja.",
+        "Desconfie de quem pede pagamento fora da plataforma, como Pix para pessoa física.",
+        "Guarde comprovantes e prints do anúncio."
+      ],
+      "warning": "",
+      "tags": [
+        "compras",
+        "e-commerce",
+        "cartão virtual"
+      ],
+      "news_keywords": [
+        "e-commerce",
+        "fake store",
+        "skimming",
+        "magecart"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 120,
+      "sources": [
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        },
+        {
+          "label": "SaferNet Brasil",
+          "url": "https://safernet.org.br/"
+        }
+      ]
+    },
+    {
+      "id": "atualizacoes",
+      "category": "dispositivos",
+      "q": "Por que devo manter tudo atualizado?",
+      "summary": "Muitos ataques exploram falhas para as quais já existe correção.",
+      "body": [
+        "Atualizações de sistema, navegador e aplicativos fecham brechas de segurança descobertas. Deixar para depois mantém essas portas abertas por mais tempo."
+      ],
+      "steps": [
+        "Ative as atualizações automáticas do sistema e dos aplicativos.",
+        "Reinicie o aparelho quando solicitado: algumas correções só valem depois disso.",
+        "Desinstale aplicativos que não usa mais.",
+        "Troque aparelhos que não recebem mais atualizações de segurança."
+      ],
+      "warning": "",
+      "tags": [
+        "atualização",
+        "patch",
+        "vulnerabilidade"
+      ],
+      "news_keywords": [
+        "zero-day",
+        "vulnerability",
+        "patch",
+        "cve",
+        "exploit"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "CISA – Secure Our World",
+          "url": "https://www.cisa.gov/secure-our-world"
+        },
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "category": "dispositivos",
+      "q": "Como fazer backup do jeito certo?",
+      "summary": "Siga a regra 3-2-1: três cópias, em dois tipos de mídia, com uma delas fora de casa ou offline.",
+      "body": [
+        "Um backup sempre conectado pode ser criptografado junto com o resto por um ransomware. Mantenha ao menos uma cópia desconectada ou com versões antigas protegidas, e teste a restauração de tempos em tempos."
+      ],
+      "steps": [
+        "Mantenha 3 cópias dos arquivos importantes.",
+        "Use pelo menos 2 tipos de armazenamento (por exemplo, disco externo e nuvem).",
+        "Deixe 1 cópia fora de casa ou desconectada.",
+        "Teste restaurar alguns arquivos a cada poucos meses."
+      ],
+      "warning": "",
+      "tags": [
+        "backup",
+        "3-2-1"
+      ],
+      "news_keywords": [
+        "backup",
+        "ransomware"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "CISA – Secure Our World",
+          "url": "https://www.cisa.gov/secure-our-world"
+        },
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        }
+      ]
+    },
+    {
+      "id": "ransomware",
+      "category": "dispositivos",
+      "q": "O que é ransomware e o que fazer se eu for atingido?",
+      "summary": "É um software que bloqueia ou criptografa seus arquivos e exige pagamento. A melhor defesa é ter backup.",
+      "body": [
+        "O ataque costuma chegar por anexos, links falsos, programas piratas ou falhas não corrigidas. Autoridades desaconselham pagar o resgate: não há garantia de recuperação e o pagamento financia novos ataques."
+      ],
+      "steps": [
+        "Desconecte o aparelho da internet e da rede (cabo e Wi-Fi) para evitar a propagação.",
+        "Não apague nada e fotografe a mensagem exibida, como evidência.",
+        "Procure restaurar a partir de um backup limpo, depois de remover a ameaça.",
+        "Consulte o projeto No More Ransom para ver se há ferramenta de recuperação gratuita para a variante.",
+        "Registre boletim de ocorrência e, em empresas, acione o responsável de segurança."
+      ],
+      "warning": "",
+      "tags": [
+        "ransomware",
+        "malware",
+        "sequestro de dados"
+      ],
+      "news_keywords": [
+        "ransomware"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 120,
+      "sources": [
+        {
+          "label": "No More Ransom",
+          "url": "https://www.nomoreransom.org/"
+        },
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        }
+      ]
+    },
+    {
+      "id": "celular-perdido",
+      "category": "dispositivos",
+      "q": "Perdi ou roubaram meu celular. O que fazer?",
+      "summary": "Bloqueie a linha e o aparelho, troque senhas importantes e avise o banco.",
+      "body": [
+        "O tempo conta: quanto antes você agir, menor o risco de acesso às suas contas e aplicativos financeiros."
+      ],
+      "steps": [
+        "Ligue para a operadora e bloqueie o chip.",
+        "Use o recurso de localizar, bloquear ou apagar do seu sistema (Android ou iPhone), a partir de outro aparelho.",
+        "Troque as senhas do e-mail, das redes sociais e dos aplicativos financeiros e encerre as sessões abertas.",
+        "Avise o banco e bloqueie cartões e acessos ao aplicativo.",
+        "Registre boletim de ocorrência e informe o IMEI do aparelho."
+      ],
+      "warning": "O governo federal mantém ou já manteve o programa “Celular Seguro” para bloqueio de aparelho e linha. Procure o serviço oficial em gov.br e confirme se está disponível e quais são as regras atuais.",
+      "tags": [
+        "celular",
+        "roubo",
+        "roubaram",
+        "furto",
+        "perdi",
+        "imei"
+      ],
+      "news_keywords": [
+        "stolen phone",
+        "lost device"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 90,
+      "sources": [
+        {
+          "label": "SaferNet Brasil",
+          "url": "https://safernet.org.br/"
+        },
+        {
+          "label": "Banco Central do Brasil",
+          "url": "https://www.bcb.gov.br/"
+        }
+      ]
+    },
+    {
+      "id": "permissoes-apps",
+      "category": "dispositivos",
+      "q": "Quais permissões de aplicativos devo negar?",
+      "summary": "Conceda só o que o aplicativo precisa para a função que você usa.",
+      "body": [
+        "Uma lanterna não precisa de contatos, e um jogo simples não precisa de microfone. Permissões excessivas ampliam a coleta de dados e o estrago em caso de aplicativo malicioso."
+      ],
+      "steps": [
+        "Revise as permissões nas configurações de privacidade do sistema.",
+        "Prefira “somente durante o uso” para localização, câmera e microfone.",
+        "Remova o acesso a contatos, fotos e arquivos de aplicativos que não precisam deles.",
+        "Baixe aplicativos apenas das lojas oficiais e desinstale os que não usa."
+      ],
+      "warning": "",
+      "tags": [
+        "permissões",
+        "apps",
+        "privacidade"
+      ],
+      "news_keywords": [
+        "malicious app",
+        "android malware",
+        "spyware",
+        "stalkerware"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "CISA – Secure Our World",
+          "url": "https://www.cisa.gov/secure-our-world"
+        },
+        {
+          "label": "EFF – Autodefesa contra Vigilância",
+          "url": "https://ssd.eff.org/"
+        }
+      ]
+    },
+    {
+      "id": "bloqueio-tela",
+      "category": "dispositivos",
+      "q": "Como proteger o aparelho se alguém pegar meu celular?",
+      "summary": "Use bloqueio de tela forte, cuidado em público e configure o localizar aparelho.",
+      "body": [
+        "Muitos furtos incluem observar o PIN em público antes de levar o aparelho. Um bloqueio forte e hábitos simples dificultam o acesso às suas contas."
+      ],
+      "steps": [
+        "Use PIN de 6 dígitos ou mais, ou uma senha, e evite sequências óbvias.",
+        "Em locais públicos, prefira biometria e proteja a digitação do PIN.",
+        "Oculte o conteúdo de notificações na tela bloqueada.",
+        "Mantenha o recurso de localizar e apagar o aparelho ativado.",
+        "Mantenha o sistema atualizado e a criptografia do dispositivo ativada, que é padrão na maioria dos aparelhos modernos."
+      ],
+      "warning": "",
+      "tags": [
+        "pin",
+        "biometria",
+        "bloqueio de tela"
+      ],
+      "news_keywords": [
+        "device",
+        "phone"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "CISA – Secure Our World",
+          "url": "https://www.cisa.gov/secure-our-world"
+        }
+      ]
+    },
+    {
+      "id": "wifi-publico",
+      "category": "rede",
+      "q": "Wi-Fi público é seguro?",
+      "summary": "É mais arriscado que dados móveis ou sua rede de casa. Evite operações sensíveis nele.",
+      "body": [
+        "Hoje a maior parte dos sites usa HTTPS, o que protege o conteúdo da comunicação. Ainda assim, redes abertas permitem pontos de acesso falsos (“evil twin”) e outras formas de interceptação ou rastreamento."
+      ],
+      "steps": [
+        "Confirme o nome exato da rede com o estabelecimento.",
+        "Evite bancos e compras; prefira dados móveis para isso.",
+        "Desative a conexão automática a redes abertas.",
+        "Mantenha o sistema e o navegador atualizados.",
+        "Desative o compartilhamento de arquivos e o AirDrop/Compartilhamento por proximidade para “todos”."
+      ],
+      "warning": "",
+      "tags": [
+        "wi-fi",
+        "rede pública"
+      ],
+      "news_keywords": [
+        "wifi",
+        "wi-fi",
+        "evil twin",
+        "public network"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "CISA – Secure Our World",
+          "url": "https://www.cisa.gov/secure-our-world"
+        },
+        {
+          "label": "EFF – Autodefesa contra Vigilância",
+          "url": "https://ssd.eff.org/"
+        }
+      ]
+    },
+    {
+      "id": "vpn",
+      "category": "rede",
+      "q": "Uma VPN me deixa anônimo e seguro?",
+      "summary": "Ela esconde seu tráfego da rede local e seu IP dos sites, mas você passa a confiar no provedor da VPN.",
+      "body": [
+        "Uma VPN cria um túnel criptografado até o provedor. Em troca, o provedor passa a ver o seu tráfego. Ela não protege contra phishing, malware ou senhas fracas e não torna você anônimo."
+      ],
+      "steps": [
+        "Use VPN em redes públicas ou para acessar a rede da empresa, não como proteção universal.",
+        "Desconfie de VPNs gratuitas sem modelo de negócio claro.",
+        "Prefira provedores com política de não registro auditada de forma independente."
+      ],
+      "warning": "",
+      "tags": [
+        "vpn",
+        "anonimato"
+      ],
+      "news_keywords": [
+        "vpn"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 120,
+      "sources": [
+        {
+          "label": "EFF – Autodefesa contra Vigilância",
+          "url": "https://ssd.eff.org/"
+        }
+      ]
+    },
+    {
+      "id": "roteador",
+      "category": "rede",
+      "q": "Como proteger o roteador de casa?",
+      "summary": "Troque as senhas de fábrica, use WPA2 ou WPA3 e mantenha o firmware atualizado.",
+      "body": [
+        "O roteador é a porta de entrada da sua rede. Senhas padrão e firmware antigo são alvos frequentes de ataques automatizados."
+      ],
+      "steps": [
+        "Troque a senha de administração do roteador e a senha do Wi-Fi.",
+        "Use criptografia WPA2 ou, se houver, WPA3.",
+        "Atualize o firmware ou ative a atualização automática.",
+        "Desative a administração remota e o WPS, se não precisar deles.",
+        "Crie uma rede separada para visitantes e dispositivos de casa inteligente."
+      ],
+      "warning": "",
+      "tags": [
+        "roteador",
+        "wi-fi",
+        "casa inteligente"
+      ],
+      "news_keywords": [
+        "router",
+        "botnet",
+        "iot"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        },
+        {
+          "label": "CISA – Secure Our World",
+          "url": "https://www.cisa.gov/secure-our-world"
+        }
+      ]
+    },
+    {
+      "id": "redes-sociais",
+      "category": "privacidade",
+      "q": "Como configurar a privacidade das redes sociais?",
+      "summary": "Reduza quem vê seu conteúdo e o que você revela sem perceber.",
+      "body": [
+        "Informações públicas servem para golpistas montarem abordagens convincentes: rotina, viagens, parentes, local de trabalho e respostas a perguntas de segurança."
+      ],
+      "steps": [
+        "Revise quem pode ver suas publicações, seguir e marcar você.",
+        "Desative a localização automática nas fotos e evite postar viagens em tempo real.",
+        "Não publique documentos, cartões, passagens ou crachás.",
+        "Revise e remova aplicativos conectados à conta que você não usa.",
+        "Cuidado com quizzes e correntes que pedem dados pessoais."
+      ],
+      "warning": "",
+      "tags": [
+        "redes sociais",
+        "privacidade",
+        "exposição"
+      ],
+      "news_keywords": [
+        "social media",
+        "facebook",
+        "instagram",
+        "tiktok",
+        "x.com"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 120,
+      "sources": [
+        {
+          "label": "EFF – Autodefesa contra Vigilância",
+          "url": "https://ssd.eff.org/"
+        },
+        {
+          "label": "SaferNet Brasil",
+          "url": "https://safernet.org.br/"
+        }
+      ]
+    },
+    {
+      "id": "lgpd-direitos",
+      "category": "privacidade",
+      "q": "Quais são meus direitos pela LGPD e como exercê-los?",
+      "summary": "Você pode pedir acesso, correção, eliminação e informações sobre o uso dos seus dados à empresa que os trata.",
+      "body": [
+        "A LGPD garante ao titular direitos como confirmar se há tratamento de dados, acessá-los, corrigi-los, pedir a eliminação de dados desnecessários, solicitar portabilidade e revogar consentimento (art. 18).",
+        "O pedido é feito diretamente à empresa (controlador), normalmente pelo canal do encarregado de dados (DPO) indicado na política de privacidade. Se não houver resposta adequada, é possível reclamar à ANPD."
+      ],
+      "steps": [
+        "Procure a política de privacidade da empresa e o contato do encarregado.",
+        "Envie o pedido por escrito, identificando você e o que solicita, e guarde o protocolo.",
+        "Se não houver resposta ou ela for insuficiente, registre reclamação na ANPD."
+      ],
+      "warning": "",
+      "tags": [
+        "lgpd",
+        "direitos",
+        "anpd",
+        "dpo"
+      ],
+      "news_keywords": [
+        "lgpd",
+        "gdpr",
+        "anpd",
+        "data protection",
+        "proteção de dados"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "ANPD – Autoridade Nacional de Proteção de Dados",
+          "url": "https://www.gov.br/anpd/pt-br"
+        },
+        {
+          "label": "Lei nº 13.709/2018 (LGPD)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+        }
+      ]
+    },
+    {
+      "id": "ia-privacidade",
+      "category": "privacidade",
+      "q": "Posso colocar dados pessoais em chatbots de IA?",
+      "summary": "Trate o que você digita como algo que sai do seu controle.",
+      "body": [
+        "Dependendo do serviço e das configurações, as conversas podem ser armazenadas, revisadas por pessoas ou usadas para melhorar modelos. Leia a política e as opções do serviço que você usa."
+      ],
+      "steps": [
+        "Não envie senhas, chaves, documentos, dados de saúde, dados de clientes ou segredos de trabalho.",
+        "Revise nas configurações as opções de histórico e de uso das conversas para treinamento.",
+        "Remova nomes e identificadores antes de colar textos.",
+        "Em empresas, siga a política interna e use contas corporativas aprovadas.",
+        "Confira as respostas: sistemas de IA podem errar ou inventar informações."
+      ],
+      "warning": "",
+      "tags": [
+        "ia",
+        "chatgpt",
+        "privacidade",
+        "dados"
+      ],
+      "news_keywords": [
+        "ai",
+        "chatgpt",
+        "llm",
+        "artificial intelligence",
+        "inteligência artificial",
+        "copilot",
+        "gemini",
+        "claude"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 90,
+      "sources": [
+        {
+          "label": "ANPD – Autoridade Nacional de Proteção de Dados",
+          "url": "https://www.gov.br/anpd/pt-br"
+        },
+        {
+          "label": "EFF – Autodefesa contra Vigilância",
+          "url": "https://ssd.eff.org/"
+        }
+      ]
+    },
+    {
+      "id": "rastreamento",
+      "category": "privacidade",
+      "q": "Como reduzir o rastreamento online?",
+      "summary": "Bloqueie cookies de terceiros, revise as configurações de anúncios e use as proteções do navegador.",
+      "body": [
+        "Sites e anunciantes combinam cookies, identificadores do aparelho e impressão digital do navegador para traçar seu perfil. Não dá para eliminar tudo, mas dá para reduzir bastante."
+      ],
+      "steps": [
+        "Ative a proteção contra rastreamento e bloqueie cookies de terceiros no navegador.",
+        "Revise as configurações de anúncios e de atividade nas contas Google, Apple e Meta.",
+        "Desative ou redefina o identificador de publicidade do aparelho.",
+        "Evite “entrar com” redes sociais em sites terceiros; prefira e-mail alternativo.",
+        "Use extensões de bloqueio de anúncios somente de fontes confiáveis e em pequeno número."
+      ],
+      "warning": "",
+      "tags": [
+        "cookies",
+        "rastreamento",
+        "anúncios",
+        "tracking"
+      ],
+      "news_keywords": [
+        "tracking",
+        "privacy",
+        "fingerprint",
+        "cookies",
+        "rastreamento"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 120,
+      "sources": [
+        {
+          "label": "EFF – Autodefesa contra Vigilância",
+          "url": "https://ssd.eff.org/"
+        },
+        {
+          "label": "ANPD – Autoridade Nacional de Proteção de Dados",
+          "url": "https://www.gov.br/anpd/pt-br"
+        }
+      ]
+    },
+    {
+      "id": "conta-invadida",
+      "category": "incidentes",
+      "q": "Minha conta foi invadida. Qual o passo a passo?",
+      "summary": "Recupere o acesso, troque as credenciais, revise as configurações e avise quem pode ser afetado.",
+      "body": [
+        "Invasores costumam alterar o e-mail de recuperação, o telefone e criar regras de encaminhamento para continuar lendo suas mensagens, mesmo depois da troca de senha."
+      ],
+      "steps": [
+        "Se ainda tiver acesso, troque a senha a partir de outro aparelho confiável e encerre todas as sessões abertas.",
+        "Ative ou reconfigure a autenticação em duas etapas.",
+        "Revise o e-mail e o telefone de recuperação e as regras de encaminhamento automático.",
+        "Revogue aplicativos conectados que você não reconhece.",
+        "Troque a senha de qualquer serviço em que você a reutilizou.",
+        "Atualize e verifique o aparelho com um antivírus confiável.",
+        "Avise seus contatos e, havendo prejuízo financeiro, o banco e a polícia.",
+        "Se perdeu o acesso, siga o processo oficial de recuperação do serviço."
+      ],
+      "warning": "",
+      "tags": [
+        "invasão",
+        "invadiram",
+        "conta hackeada",
+        "hackeado",
+        "hackearam",
+        "recuperação"
+      ],
+      "news_keywords": [
+        "account takeover",
+        "hacked",
+        "breach"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 180,
+      "sources": [
+        {
+          "label": "Cartilha de Segurança para Internet (CERT.br)",
+          "url": "https://cartilha.cert.br/"
+        },
+        {
+          "label": "SaferNet Brasil",
+          "url": "https://safernet.org.br/"
+        }
+      ]
+    },
+    {
+      "id": "vazamento-empresa",
+      "category": "incidentes",
+      "q": "Recebi um aviso de vazamento de dados de uma empresa. E agora?",
+      "summary": "Confirme se o aviso é verdadeiro, troque credenciais e fique atento a golpes direcionados.",
+      "body": [
+        "Golpistas também enviam falsos avisos de vazamento para roubar dados. Confirme o comunicado pelos canais oficiais da empresa, nunca pelo link da mensagem."
+      ],
+      "steps": [
+        "Acesse o site ou aplicativo oficial da empresa e confira se há um comunicado sobre o incidente.",
+        "Troque a senha do serviço e de qualquer outro onde ela foi reutilizada; ative a verificação em duas etapas.",
+        "Se dados financeiros foram expostos, fale com o banco e considere trocar o cartão.",
+        "Desconfie de contatos que citem dados reais seus: eles podem vir do vazamento.",
+        "Peça à empresa informações sobre quais dados foram afetados, com base na LGPD."
+      ],
+      "warning": "",
+      "tags": [
+        "vazamento",
+        "vazou",
+        "incidente",
+        "lgpd"
+      ],
+      "news_keywords": [
+        "data breach",
+        "breach",
+        "leak",
+        "vazamento"
+      ],
+      "updated": "2026-12-23",
+      "review_days": 120,
+      "sources": [
+        {
+          "label": "ANPD – Autoridade Nacional de Proteção de Dados",
+          "url": "https://www.gov.br/anpd/pt-br"
+        },
+        {
+          "label": "Have I Been Pwned",
+          "url": "https://haveibeenpwned.com/"
+        }
+      ]
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-23",
+      "text": "Lançamento da Central com 26 perguntas."
+    }
+  ]
+}

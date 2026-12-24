@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Segurança e Privacidade | IA.SEG.BR</title>
+    <meta name="description" content="Respostas práticas e atualizadas sobre senhas, golpes, privacidade e proteção de dados, com fontes oficiais e data de revisão em cada resposta.">
+    <link rel="shortcut icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: { 'ia-dark':'#1a1a1a','ia-silver':'#e0e0e0','ia-green':'#39ff14','ia-green-dim':'#2ecc71','ia-card':'#252525' },
+                fontFamily: { sans:['Inter','sans-serif'], mono:['JetBrains Mono','monospace'] }
+            } }
+        }
+    </script>
+    <style>
+        body { background-color:#0f0f0f; background-image: radial-gradient(circle at 50% 0%, #1f2937 0%, #0f0f0f 70%); color:#e0e0e0; font-family: Inter, sans-serif; }
+        .card-hovering { transition: border-color .2s ease, box-shadow .2s ease; }
+        .card-hovering:hover { border-color: rgba(57,255,20,.5); }
+        .chev { transition: transform .2s ease; }
+        [aria-expanded="true"] .chev { transform: rotate(180deg); }
+        .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+<nav class="w-full py-4 px-4 md:px-8 border-b border-gray-800 backdrop-blur-md sticky top-0 z-50 bg-[#0f0f0f]/90">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+        <a href="index.html" class="flex items-center gap-3">
+            <img src="ia_logo_512.png" alt="IA Seg Logo" class="h-9 w-9 rounded-full">
+            <span class="text-lg font-bold tracking-tight text-white">IA<span class="text-ia-green">.SEG</span></span>
+        </a>
+        <a href="index.html" class="text-sm text-gray-400 hover:text-ia-green transition-colors"><i class="fas fa-arrow-left mr-2"></i>Voltar ao site</a>
+    </div>
+</nav>
+
+<main class="flex-grow px-4 py-12">
+    <div class="max-w-4xl mx-auto">
+
+        <header class="text-center mb-10">
+            <div class="inline-block px-3 py-1 rounded-full border border-gray-700 bg-gray-900/50 text-xs font-mono text-ia-green mb-4">Central de ajuda</div>
+            <h1 class="text-3xl md:text-5xl font-bold">Segurança e privacidade, <span class="text-transparent bg-clip-text bg-gradient-to-r from-ia-green to-emerald-600">sem enrolação</span></h1>
+            <p class="mt-4 text-gray-400">Respostas práticas, com fontes e data de revisão. Quando uma resposta passa do prazo, avisamos você.</p>
+        </header>
+
+        <!-- Busca -->
+        <div class="relative">
+            <label for="q" class="sr-only">Buscar perguntas</label>
+            <i class="fas fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></i>
+            <input id="q" type="search" autocomplete="off" placeholder="Busque por senha, pix, whatsapp, vpn, lgpd…  (atalho: /)"
+                   class="w-full bg-ia-card border border-gray-800 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-ia-green focus-visible:ring-2 focus-visible:ring-ia-green/40">
+        </div>
+
+        <!-- Em alta -->
+        <div id="trend" class="mt-6 rounded-xl border border-gray-800 bg-ia-card/60 p-4" hidden>
+            <p class="text-xs font-mono text-ia-green mb-2"><i class="fas fa-bolt mr-2"></i>Em alta no Radar de Notícias</p>
+            <ul id="trend-list" class="space-y-1 text-sm"></ul>
+        </div>
+
+        <!-- Categorias -->
+        <div id="chips" role="group" aria-label="Filtrar por categoria" class="mt-6 flex flex-wrap gap-2"></div>
+
+        <p id="count" class="mt-6 text-sm text-gray-500" aria-live="polite"></p>
+
+        <noscript><p class="mt-6 text-gray-400">Ative o JavaScript para ver as perguntas e respostas.</p></noscript>
+
+        <div id="list" class="mt-4 space-y-3"></div>
+
+        <!-- Changelog -->
+        <details id="changelog" class="mt-12 rounded-xl border border-gray-800 bg-ia-card/60 p-4">
+            <summary class="cursor-pointer text-sm font-mono text-gray-300">Últimas atualizações do conteúdo</summary>
+            <ul id="changelog-list" class="mt-3 space-y-2 text-sm text-gray-400"></ul>
+        </details>
+
+        <p class="mt-8 text-xs text-gray-600 leading-relaxed">
+            Conteúdo educativo, de caráter geral. Não substitui orientação profissional nem o suporte oficial dos serviços citados.
+            Em caso de crime, registre boletim de ocorrência. <span id="meta-updated"></span>
+        </p>
+    </div>
+</main>
+
+<footer class="bg-black py-6 border-t border-gray-900 text-center text-xs text-gray-600">
+    © 2026 IA.SEG.BR · <a href="privacidade.html" class="hover:text-ia-green">Política de privacidade</a> · <a href="index.html#news" class="hover:text-ia-green">Radar de notícias</a>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    var FAQ_URL  = 'faq.json';
+    var API_URL  = 'https://alertas-eight.vercel.app/api/news';   // mesmo endereço do Radar
+    var RECENT_DAYS = 30;
+    var CONTACT = 'iasegbr@gmail.com';
+
+    var data = null, news = [];
+    var state = { q: '', cat: 'all', recent: false };
+    var cards = {};      // id -> { el, btn, panel, related }
+
+    var $ = function (id) { return document.getElementById(id); };
+
+    function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined && text !== null) n.textContent = text;   // textContent: nada vira HTML
+        return n;
+    }
+    // Texto com **negrito**, montado sem innerHTML
+    function rich(parent, text) {
+        String(text).split('**').forEach(function (part, i) {
+            if (!part) return;
+            parent.appendChild(i % 2 ? el('strong', 'text-white font-semibold', part) : document.createTextNode(part));
+        });
+        return parent;
+    }
+    function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function parseDay(iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+    function daysSince(iso) { return Math.floor((Date.now() - parseDay(iso).getTime()) / 864e5); }
+    function fmtDate(iso) { return iso.split('-').reverse().join('/'); }
+    function isStale(it) { return daysSince(it.updated) > (it.review_days || 180); }
+    function isRecent(it) { return daysSince(it.updated) <= RECENT_DAYS; }
+
+    /* ---------- Busca ---------- */
+    function prepare(it) {
+        it._qn = norm(it.q);
+        it._tn = norm((it.tags || []).join(' '));
+        it._hay = norm([it.q, it.summary, (it.body || []).join(' '), (it.steps || []).join(' '), (it.tags || []).join(' '), it.warning || ''].join(' ').replace(/\*\*/g, ''));
+    }
+    function visibleItems() {
+        var tokens = norm(state.q).split(/\s+/).filter(Boolean);
+        var out = [];
+        data.items.forEach(function (it, idx) {
+            if (state.cat !== 'all' && it.category !== state.cat) return;
+            if (state.recent && !isRecent(it)) return;
+            var score = 0;
+            for (var i = 0; i < tokens.length; i++) {
+                var t = tokens[i];
+                if (it._hay.indexOf(t) === -1) return;       // todos os termos precisam aparecer
+                score += (it._qn.indexOf(t) !== -1 ? 3 : 0) + (it._tn.indexOf(t) !== -1 ? 2 : 1);
+            }
+            out.push({ it: it, score: score, idx: idx });
+        });
+        if (tokens.length) out.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+        return out.map(function (o) { return o.it; });
+    }
+
+    /* ---------- Cartões ---------- */
+    function catOf(id) { return data.categories.filter(function (c) { return c.id === id; })[0] || { label: id, icon: 'fa-circle-question' }; }
+
+    function buildCard(it) {
+        var cat = catOf(it.category), stale = isStale(it);
+        var wrap = el('article', 'bg-ia-card border border-gray-800 rounded-xl card-hovering');
+        wrap.id = it.id;
+
+        var btn = el('button', 'w-full text-left p-5 flex items-start gap-4 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ia-green');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', 'p-' + it.id);
+
+        var icon = el('span', 'mt-1 w-9 h-9 shrink-0 rounded-lg bg-gray-800 text-ia-green flex items-center justify-center');
+        icon.appendChild(el('i', 'fas ' + cat.icon));
+        var mid = el('span', 'flex-grow min-w-0');
+        var meta = el('span', 'flex flex-wrap items-center gap-2 text-xs font-mono mb-1');
+        meta.appendChild(el('span', 'text-gray-500', cat.label));
+        if (stale) meta.appendChild(el('span', 'px-2 py-0.5 rounded-full bg-yellow-500/15 text-yellow-400', 'Revisão pendente'));
+        else if (isRecent(it)) meta.appendChild(el('span', 'px-2 py-0.5 rounded-full bg-ia-green/15 text-ia-green', 'Atualizado recentemente'));
+        mid.appendChild(meta);
+        mid.appendChild(el('span', 'block text-lg font-semibold text-white', it.q));
+        mid.appendChild(el('span', 'block mt-1 text-sm text-gray-400', it.summary));
+        btn.appendChild(icon); btn.appendChild(mid);
+        btn.appendChild(el('i', 'fas fa-chevron-down chev text-gray-500 mt-2'));
+
+        var panel = el('div', 'px-5 pb-5 pl-[4.25rem] text-gray-300 text-[0.95rem] leading-relaxed');
+        panel.id = 'p-' + it.id;
+        panel.hidden = true;
+
+        if (stale) {
+            var sb = el('div', 'mb-4 rounded-lg border border-yellow-600/40 bg-yellow-500/5 p-3 text-sm text-yellow-200');
+            sb.appendChild(document.createTextNode('Este conteúdo passou do prazo de revisão (última atualização em ' + fmtDate(it.updated) + '). Confirme nas fontes oficiais abaixo antes de agir.'));
+            panel.appendChild(sb);
+        }
+        (it.body || []).forEach(function (p) { panel.appendChild(rich(el('p', 'mb-3'), p)); });
+
+        if ((it.steps || []).length) {
+            panel.appendChild(el('p', 'mt-4 mb-2 text-xs font-mono text-ia-green', 'PASSO A PASSO'));
+            var ol = el('ol', 'list-decimal pl-5 space-y-1.5 marker:text-ia-green');
+            it.steps.forEach(function (s) { ol.appendChild(rich(el('li'), s)); });
+            panel.appendChild(ol);
+        }
+        if (it.warning) {
+            var w = el('div', 'mt-4 rounded-lg border border-red-500/40 bg-red-500/5 p-3 text-sm text-red-200');
+            w.appendChild(el('i', 'fas fa-triangle-exclamation mr-2'));
+            w.appendChild(rich(el('span'), it.warning));
+            panel.appendChild(w);
+        }
+
+        var related = el('div', 'mt-4 hidden');
+        panel.appendChild(related);
+
+        if ((it.sources || []).length) {
+            panel.appendChild(el('p', 'mt-5 mb-1 text-xs font-mono text-gray-500', 'FONTES'));
+            var ul = el('ul', 'space-y-1 text-sm');
+            it.sources.forEach(function (s) {
+                var li = el('li'), a = el('a', 'text-ia-green hover:underline', s.label);
+                a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                li.appendChild(a); ul.appendChild(li);
+            });
+            panel.appendChild(ul);
+        }
+
+        var foot = el('div', 'mt-5 pt-3 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-500 font-mono');
+        foot.appendChild(el('span', '', 'Atualizado em ' + fmtDate(it.updated) + ' · revisão a cada ' + (it.review_days || 180) + ' dias'));
+        var cp = el('button', 'px-3 py-1.5 rounded-full bg-white/10 text-gray-300 hover:bg-ia-green hover:text-black transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ia-green');
+        cp.type = 'button';
+        cp.appendChild(el('i', 'fas fa-link mr-2')); cp.appendChild(document.createTextNode('Copiar link'));
+        cp.addEventListener('click', function () { copyLink(it.id, cp); });
+        foot.appendChild(cp);
+        panel.appendChild(foot);
+
+        wrap.appendChild(btn); wrap.appendChild(panel);
+        btn.addEventListener('click', function () { setOpen(it.id, btn.getAttribute('aria-expanded') !== 'true', true); });
+        cards[it.id] = { el: wrap, btn: btn, panel: panel, related: related };
+        relate(it);
+        return wrap;
+    }
+
+    function setOpen(id, open, updateHash) {
+        var c = cards[id]; if (!c) return;
+        c.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        c.panel.hidden = !open;
+        if (updateHash && history.replaceState) {
+            history.replaceState(null, '', open ? '#' + id : location.pathname + location.search);
+        }
+    }
+    function copyLink(id, btn) {
+        var url = location.href.split('#')[0] + '#' + id;
+        var done = function () {
+            var old = btn.lastChild.textContent; btn.lastChild.textContent = 'Link copiado!';
+            setTimeout(function () { btn.lastChild.textContent = old; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copie o link:', url); });
+        else window.prompt('Copie o link:', url);
+    }
+
+    /* ---------- Render ---------- */
+    function render() {
+        var list = $('list'), items = visibleItems();
+        var open = {};
+        Object.keys(cards).forEach(function (id) { if (cards[id].btn.getAttribute('aria-expanded') === 'true') open[id] = true; });
+        list.textContent = '';
+        items.forEach(function (it) {
+            if (!cards[it.id]) buildCard(it);
+            list.appendChild(cards[it.id].el);
+            setOpen(it.id, !!open[it.id], false);
+        });
+        var total = data.items.length;
+        $('count').textContent = items.length === total
+            ? total + ' perguntas'
+            : items.length + ' de ' + total + ' perguntas';
+        if (!items.length) {
+            var box = el('div', 'rounded-xl border border-gray-800 bg-ia-card p-8 text-center text-gray-400');
+            box.appendChild(el('p', 'text-white font-semibold mb-2', 'Nada encontrado para essa busca.'));
+            box.appendChild(el('p', 'mb-4', 'Tente outras palavras ou limpe os filtros.'));
+            var b = el('button', 'px-4 py-2 bg-ia-green text-black font-bold rounded-lg mr-2 text-sm', 'Limpar filtros');
+            b.type = 'button'; b.addEventListener('click', resetFilters);
+            var a = el('a', 'px-4 py-2 border border-gray-600 rounded-lg text-sm hover:border-ia-green hover:text-ia-green inline-block', 'Sugerir uma pergunta');
+            a.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('Sugestão para a Central de Segurança') + '&body=' + encodeURIComponent('Minha dúvida: ' + state.q);
+            box.appendChild(b); box.appendChild(a);
+            list.appendChild(box);
+        }
+        renderChips();
+    }
+    function resetFilters() { state.q = ''; state.cat = 'all'; state.recent = false; $('q').value = ''; render(); }
+
+    function renderChips() {
+        var box = $('chips'); box.textContent = '';
+        function chip(label, active, onClick, count) {
+            var b = el('button', 'px-3 py-1.5 rounded-full text-sm border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ia-green ' +
+                (active ? 'bg-ia-green text-black border-ia-green font-semibold' : 'border-gray-700 text-gray-300 hover:border-ia-green hover:text-ia-green'));
+            b.type = 'button'; b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.appendChild(document.createTextNode(label));
+            if (count !== undefined) b.appendChild(el('span', 'ml-2 text-xs opacity-70', String(count)));
+            b.addEventListener('click', onClick);
+            box.appendChild(b);
+        }
+        chip('Todas', state.cat === 'all', function () { state.cat = 'all'; render(); }, data.items.length);
+        data.categories.forEach(function (c) {
+            var n = data.items.filter(function (i) { return i.category === c.id; }).length;
+            chip(c.label, state.cat === c.id, function () { state.cat = (state.cat === c.id ? 'all' : c.id); render(); }, n);
+        });
+        chip('Atualizadas nos últimos ' + RECENT_DAYS + ' dias', state.recent, function () { state.recent = !state.recent; render(); });
+    }
+
+    /* ---------- Notícias relacionadas ---------- */
+    function applyNews() {
+        if (!news.length) return;
+        // faixa "Em alta"
+        var tl = $('trend-list'); tl.textContent = '';
+        news.slice(0, 3).forEach(function (n) {
+            var li = el('li'), a = el('a', 'text-gray-200 hover:text-ia-green', n.title);
+            a.href = n.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            li.appendChild(a); li.appendChild(el('span', 'text-gray-500 text-xs ml-2', n.source));
+            tl.appendChild(li);
+        });
+        $('trend').hidden = false;
+
+        data.items.forEach(relate);
+    }
+    // relação por palavra-chave (também chamada ao criar um cartão depois que as notícias chegaram)
+    function relate(it) {
+        var c = cards[it.id]; if (!c || !news.length) return;
+        var kws = (it.news_keywords || []).map(norm); if (!kws.length) return;
+        var hit = null;
+        for (var i = 0; i < news.length && !hit; i++) {
+            var hay = norm(news[i].title + ' ' + (news[i].summary || ''));
+            for (var k = 0; k < kws.length; k++) { if (kws[k].length > 2 && hay.indexOf(kws[k]) !== -1) { hit = news[i]; break; } }
+        }
+        if (!hit) return;
+        c.related.textContent = '';
+        c.related.className = 'mt-4 rounded-lg border border-gray-700 bg-gray-900/50 p-3 text-sm';
+        c.related.appendChild(el('p', 'text-xs font-mono text-ia-green mb-1', 'NOTÍCIA RECENTE SOBRE O TEMA'));
+        var a = el('a', 'text-white hover:text-ia-green underline', hit.title);
+        a.href = hit.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        c.related.appendChild(a);
+        c.related.appendChild(el('span', 'text-gray-500 text-xs ml-2', hit.source));
+    }
+    function relateAfterRender() { applyNews(); }
+
+    /* ---------- Início ---------- */
+    function openFromHash() {
+        var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+        if (!id || !data.items.some(function (i) { return i.id === id; })) return;
+        if (!cards[id] || !cards[id].el.parentNode) { state.q = ''; state.cat = 'all'; state.recent = false; $('q').value = ''; render(); }
+        setOpen(id, true, false);
+        cards[id].el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    fetch(FAQ_URL, { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+            data = d; data.items.forEach(prepare);
+            render();
+            $('meta-updated').textContent = 'Última atualização geral: ' + fmtDate(data.updated) + '.';
+            var cl = $('changelog-list');
+            (data.changelog || []).slice(0, 8).forEach(function (c) {
+                var li = el('li'); li.appendChild(el('span', 'font-mono text-gray-500 mr-3', fmtDate(c.date)));
+                li.appendChild(document.createTextNode(c.text)); cl.appendChild(li);
+            });
+            if (!(data.changelog || []).length) $('changelog').hidden = true;
+            openFromHash();
+            return fetch(API_URL).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+                if (j && j.items) { news = j.items; relateAfterRender(); }
+            });
+        })
+        .catch(function (e) {
+            if (!data) {
+                var box = el('div', 'rounded-xl border border-gray-800 bg-ia-card p-8 text-center text-gray-400', 'Não foi possível carregar as perguntas agora. Tente novamente em alguns minutos.');
+                $('list').appendChild(box);
+            }
+        });
+
+    var timer;
+    $('q').addEventListener('input', function (e) {
+        clearTimeout(timer);
+        timer = setTimeout(function () { state.q = e.target.value; if (data) render(); }, 120);
+    });
+    document.addEventListener('keydown', function (e) {
+        var tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); $('q').focus(); }
+        if (e.key === 'Escape' && document.activeElement === $('q')) { $('q').value = ''; state.q = ''; if (data) render(); }
+    });
+    window.addEventListener('hashchange', function () { if (data) openFromHash(); });
+})();
+</script>
+</body>
+</html>
