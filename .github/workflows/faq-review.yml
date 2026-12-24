@@ -1,0 +1,18 @@
+name: Revisão do FAQ
+on:
+  schedule:
+    - cron: '0 11 * * 1'     # toda segunda, 08h no horário de Brasília
+  workflow_dispatch:          # permite rodar manualmente na aba Actions
+permissions:
+  contents: read
+  issues: write
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar itens vencidos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAQ_PATH: faq.json   # ajuste se o arquivo estiver em outra pasta, ex.: faq/faq.json
+        run: node .github/scripts/faq-stale.mjs
